@@ -10,6 +10,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: root + "index.html",
+        privacy: root + "privacy.html",
         premiumLotCalculator: root + "premium-lot-calculator.html",
         lySweetHouse: root + "ly-sweet-house.html",
         kadadevSadaluva: root + "kadadev-sadaluva.html",

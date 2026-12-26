@@ -360,7 +360,7 @@ try {
     await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 1000, deviceScaleFactor: 1, mobile: true });
     await capture("vexlor-mobile-full", true);
     await evaluate("localStorage.setItem('vexlor-theme', 'dark')");
-    await send("Page.navigate", { url: new URL("privacy.html", auditUrl).href });
+    await send("Page.navigate", { url: new URL("privacy", auditUrl).href });
     await waitFor("Boolean(document.querySelector('.legal-main'))");
     await waitFor("getComputedStyle(document.body).backgroundColor !== 'rgba(0, 0, 0, 0)'");
     const privacyTheme = await evaluate("({ theme: document.documentElement.dataset.theme, chrome: document.querySelector('meta[name=theme-color]').content, background: getComputedStyle(document.body).backgroundColor })");

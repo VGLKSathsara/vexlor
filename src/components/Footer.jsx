@@ -59,7 +59,7 @@ export default function Footer({ basePath = "" } = {}) {
       <div className="container footer__bottom">
         <small suppressHydrationWarning>© {new Date().getFullYear()} Vexlor. All rights reserved.</small>
         <div className="footer__legal">
-          <a href="/privacy.html" className="footer__link">Privacy</a>
+          <a href="/privacy" className="footer__link">Privacy</a>
           <a href={basePath ? "#" : "#home"} className="footer__top">Back to top <Icon name="arrowUp" /></a>
         </div>
       </div>

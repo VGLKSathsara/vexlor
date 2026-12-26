@@ -84,13 +84,13 @@ test("SEO metadata is canonical, consistent and free of obsolete keywords", () =
 test("privacy and sitemap files are published and linked", async () => {
   const privacy = await readFile(new URL("../dist/privacy.html", import.meta.url), "utf8");
   const sitemap = await readFile(new URL("../dist/sitemap.xml", import.meta.url), "utf8");
-  assert.ok(html.includes('href="/privacy.html"'));
+  assert.ok(html.includes('href="/privacy"'));
   assert.ok(!privacy.includes("Google AdSense"));
   assert.ok(!privacy.includes("My Ad Center"));
   assert.ok(!privacy.includes("advertising"));
   assert.equal((privacy.match(/href="\/"/g) ?? []).length, 1, "one route back to the home page");
   assert.ok(privacy.includes("does not store appearance preferences"));
-  assert.ok(sitemap.includes("https://vexlorlk.vercel.app/privacy.html"));
+  assert.ok(sitemap.includes("https://vexlorlk.vercel.app/privacy</loc>"));
 });
 
 
@@ -155,7 +155,7 @@ test("interface styles and metadata use the VEXLOR Aurora Purple brand palette",
     "../src/styles/showcase.css",
     "../public/legal.css",
     "../public/site.webmanifest",
-    "../public/privacy.html",
+    "../privacy.html",
     "../index.html",
   ];
   const allowed = new Set(["#8B2BEE", "#B94BFF", "#5B16C9", "#D9B8FF", "#F8F6FC", "#090617", "#F8F5FF", "#BC6BFF", "#A43BFF", "#FFFFFF", "#B8ADC9", "#827694", "#302443", "#34D399", "#FB7185", "#1B1228", "#5F19B5", "#625873", "#81768F", "#E4DCEC", "#7624D6", "#9C45E8", "#FFF"]);
